@@ -1,0 +1,25 @@
+{
+  "students": [
+    {
+      "id": 1786787681582,
+      "name": "gaya",
+      "reg": "TEST001",
+      "year": "1st Year",
+      "section": "A",
+      "email": "gayathrisurulirangan2007@gmail.com",
+      "phone": "9345161700",
+      "remarks": "good"
+    }
+  ],
+  "faculty": [],
+  "updates": [],
+  "facultyUpdates": [],
+  "announcements": [],
+  "history": [
+    {
+      "id": 1786787681582,
+      "message": "Student added: gaya",
+      "time": "8/15/2026, 3:24:41 PM"
+    }
+  ]
+}
