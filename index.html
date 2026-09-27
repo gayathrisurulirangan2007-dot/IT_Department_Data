@@ -117,6 +117,13 @@ h2{
     background:white;
     border:1px solid #e6eaff;
     box-shadow:0 12px 30px rgba(32,48,100,.09);
+    cursor:pointer;
+    transition:0.25s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 18px 35px rgba(32,48,100,.16);
 }
 
 .card h3{
@@ -186,6 +193,11 @@ textarea{
     box-shadow:0 8px 25px rgba(32,48,100,.08);
 }
 
+.record.selected{
+    border:2px solid #536dfe;
+    background:#f7f8ff;
+}
+
 .record h3{
     color:#213a80;
     margin-bottom:10px;
@@ -213,7 +225,11 @@ textarea{
 }
 
 .select-student,
-.select-history{
+.select-history,
+.select-faculty,
+.select-daily,
+.select-faculty-daily,
+.select-announcement{
     width:20px;
     height:20px;
     cursor:pointer;
@@ -409,48 +425,27 @@ footer p{
 
 </header>
 
-
 <nav>
 
-<button onclick="showSection('dashboard')">
-🏠 Dashboard
-</button>
+<button onclick="showSection('dashboard')">🏠 Dashboard</button>
 
-<button onclick="showSection('daily')">
-📅 Student Daily Updates
-</button>
+<button onclick="showSection('daily')">📅 Student Daily Updates</button>
 
-<button onclick="showSection('facultyDaily')">
-👨‍🏫 Faculty Daily Update
-</button>
+<button onclick="showSection('facultyDaily')">👨‍🏫 Faculty Daily Update</button>
 
-<button onclick="showSection('students')">
-🎓 Students
-</button>
+<button onclick="showSection('students')">🎓 Students</button>
 
-<button onclick="showSection('studentRecords')">
-👤 Student Profiles
-</button>
+<button onclick="showSection('studentRecords')">👤 Student Profiles</button>
 
-<button onclick="showSection('faculty')">
-👨‍🏫 Faculty / Staff
-</button>
+<button onclick="showSection('faculty')">👨‍🏫 Faculty / Staff</button>
 
-<button onclick="showSection('announcements')">
-📢 Announcements
-</button>
+<button onclick="showSection('announcements')">📢 Announcements</button>
 
-<button onclick="showSection('history')">
-🕒 History
-</button>
+<button onclick="showSection('history')">🕒 History</button>
 
 </nav>
 
-
 <div class="container">
-
-
-<!-- ================= DASHBOARD ================= -->
 
 <section id="dashboard" class="section active">
 
@@ -458,47 +453,47 @@ footer p{
 
 <div class="card-container">
 
-<div class="card">
+<div class="card" onclick="openYearStudents('1st Year')">
 <h3>🎓 1st Year</h3>
 <p id="year1Count">0</p>
 </div>
 
-<div class="card">
+<div class="card" onclick="openYearStudents('2nd Year')">
 <h3>🎓 2nd Year</h3>
 <p id="year2Count">0</p>
 </div>
 
-<div class="card">
+<div class="card" onclick="openYearStudents('3rd Year')">
 <h3>🎓 3rd Year</h3>
 <p id="year3Count">0</p>
 </div>
 
-<div class="card">
+<div class="card" onclick="openYearStudents('4th Year')">
 <h3>🎓 4th Year</h3>
 <p id="year4Count">0</p>
 </div>
 
-<div class="card">
+<div class="card" onclick="openYearStudents('All')">
 <h3>🎓 Total Students</h3>
 <p id="studentCount">0</p>
 </div>
 
-<div class="card">
+<div class="card" onclick="openDashboardSection('faculty')">
 <h3>👨‍🏫 Faculty / Staff</h3>
 <p id="facultyCount">0</p>
 </div>
 
-<div class="card">
+<div class="card" onclick="openDashboardSection('daily')">
 <h3>📅 Student Updates</h3>
 <p id="dailyCount">0</p>
 </div>
 
-<div class="card">
+<div class="card" onclick="openDashboardSection('facultyDaily')">
 <h3>👨‍🏫 Faculty Updates</h3>
 <p id="facultyDailyCount">0</p>
 </div>
 
-<div class="card">
+<div class="card" onclick="openDashboardSection('announcements')">
 <h3>📢 Announcements</h3>
 <p id="announcementCount">0</p>
 </div>
@@ -506,9 +501,6 @@ footer p{
 </div>
 
 </section>
-
-
-<!-- ================= STUDENT DAILY ================= -->
 
 <section id="daily" class="section">
 
@@ -520,64 +512,34 @@ footer p{
 
 <label>Date</label>
 
-<input
-type="date"
-id="dailyDate"
-required
->
-
+<input type="date" id="dailyDate" required>
 
 <label>Student Name</label>
 
-<input
-type="text"
-id="dailyStudent"
-required
->
-
+<input type="text" id="dailyStudent" required>
 
 <label>Register Number</label>
 
-<input
-type="text"
-id="dailyRegister"
->
-
+<input type="text" id="dailyRegister">
 
 <label>Year</label>
 
 <select id="dailyYear" required>
 
-<option value="">
-Select Year
-</option>
+<option value="">Select Year</option>
 
-<option>
-1st Year
-</option>
-
-<option>
-2nd Year
-</option>
-
-<option>
-3rd Year
-</option>
-
-<option>
-4th Year
-</option>
+<option>1st Year</option>
+<option>2nd Year</option>
+<option>3rd Year</option>
+<option>4th Year</option>
 
 </select>
-
 
 <label>Activity / Update</label>
 
 <select id="activityType" required>
 
-<option value="">
-Select Activity
-</option>
+<option value="">Select Activity</option>
 
 <option>Class</option>
 <option>Assignment</option>
@@ -591,18 +553,11 @@ Select Activity
 
 </select>
 
-
 <label>Description</label>
 
-<textarea
-id="dailyDescription"
-></textarea>
+<textarea id="dailyDescription"></textarea>
 
-
-<button
-class="primary"
-type="submit"
->
+<button class="primary" type="submit">
 
 💾 Save Student Daily Update
 
@@ -612,12 +567,42 @@ type="submit"
 
 </div>
 
+<div class="bulk-tools">
+
+<label>
+
+<input
+type="checkbox"
+id="selectAllDaily"
+onchange="toggleSelectAllDaily(this)"
+>
+
+Select All
+
+</label>
+
+<button
+class="delete-selected"
+id="deleteSelectedDailyBtn"
+onclick="deleteSelectedDaily()"
+disabled
+>
+
+🗑️ Delete Selected
+
+</button>
+
+<span class="selected-count" id="selectedDailyCount">
+
+0 selected
+
+</span>
+
+</div>
+
 <div id="dailyList"></div>
 
 </section>
-
-
-<!-- ================= FACULTY DAILY ================= -->
 
 <section id="facultyDaily" class="section">
 
@@ -629,40 +614,21 @@ type="submit"
 
 <label>Date</label>
 
-<input
-type="date"
-id="facultyDailyDate"
-required
->
-
+<input type="date" id="facultyDailyDate" required>
 
 <label>Faculty / Staff Name</label>
 
-<input
-type="text"
-id="facultyDailyName"
-required
->
-
+<input type="text" id="facultyDailyName" required>
 
 <label>Designation</label>
 
-<input
-type="text"
-id="facultyDailyDesignation"
->
-
+<input type="text" id="facultyDailyDesignation">
 
 <label>Activity / Update</label>
 
-<select
-id="facultyActivity"
-required
->
+<select id="facultyActivity" required>
 
-<option value="">
-Select Activity
-</option>
+<option value="">Select Activity</option>
 
 <option>Class</option>
 <option>Lab</option>
@@ -676,18 +642,11 @@ Select Activity
 
 </select>
 
-
 <label>Description</label>
 
-<textarea
-id="facultyDailyDescription"
-></textarea>
+<textarea id="facultyDailyDescription"></textarea>
 
-
-<button
-class="primary"
-type="submit"
->
+<button class="primary" type="submit">
 
 💾 Save Faculty Daily Update
 
@@ -697,12 +656,42 @@ type="submit"
 
 </div>
 
+<div class="bulk-tools">
+
+<label>
+
+<input
+type="checkbox"
+id="selectAllFacultyDaily"
+onchange="toggleSelectAllFacultyDaily(this)"
+>
+
+Select All
+
+</label>
+
+<button
+class="delete-selected"
+id="deleteSelectedFacultyDailyBtn"
+onclick="deleteSelectedFacultyDaily()"
+disabled
+>
+
+🗑️ Delete Selected
+
+</button>
+
+<span class="selected-count" id="selectedFacultyDailyCount">
+
+0 selected
+
+</span>
+
+</div>
+
 <div id="facultyDailyList"></div>
 
 </section>
-
-
-<!-- ================= STUDENTS ================= -->
 
 <section id="students" class="section">
 
@@ -714,96 +703,46 @@ type="submit"
 
 <label>Student Name</label>
 
-<input
-type="text"
-id="studentName"
-required
->
-
+<input type="text" id="studentName" required>
 
 <label>Register Number</label>
 
-<input
-type="text"
-id="registerNumber"
-required
->
-
+<input type="text" id="registerNumber" required>
 
 <label>Academic Year</label>
 
-<select
-id="studentYear"
-required
->
+<select id="studentYear" required>
 
-<option value="">
-Select Year
-</option>
+<option value="">Select Year</option>
 
-<option>
-1st Year
-</option>
-
-<option>
-2nd Year
-</option>
-
-<option>
-3rd Year
-</option>
-
-<option>
-4th Year
-</option>
+<option>1st Year</option>
+<option>2nd Year</option>
+<option>3rd Year</option>
+<option>4th Year</option>
 
 </select>
 
-
 <label>Section</label>
 
-<input
-type="text"
-id="studentSection"
->
-
+<input type="text" id="studentSection">
 
 <label>Email</label>
 
-<input
-type="email"
-id="studentEmail"
->
-
+<input type="email" id="studentEmail">
 
 <label>Phone</label>
 
-<input
-type="text"
-id="studentPhone"
->
-
+<input type="text" id="studentPhone">
 
 <label>Profile Photo</label>
 
-<input
-type="file"
-id="studentPhoto"
-accept="image/*"
->
-
+<input type="file" id="studentPhoto" accept="image/*">
 
 <label>Remarks</label>
 
-<textarea
-id="studentRemarks"
-></textarea>
+<textarea id="studentRemarks"></textarea>
 
-
-<button
-class="primary"
-type="submit"
->
+<button class="primary" type="submit">
 
 ✨ Save Student Profile
 
@@ -817,37 +756,23 @@ type="submit"
 
 </section>
 
-
-<!-- ================= STUDENT RECORDS ================= -->
-
 <section id="studentRecords" class="section">
 
 <h2>👤 Student Profiles</h2>
 
 <div class="year-buttons">
 
-<button onclick="filterStudents('All')">
-All
-</button>
+<button onclick="filterStudents('All')">All</button>
 
-<button onclick="filterStudents('1st Year')">
-1st Year
-</button>
+<button onclick="filterStudents('1st Year')">1st Year</button>
 
-<button onclick="filterStudents('2nd Year')">
-2nd Year
-</button>
+<button onclick="filterStudents('2nd Year')">2nd Year</button>
 
-<button onclick="filterStudents('3rd Year')">
-3rd Year
-</button>
+<button onclick="filterStudents('3rd Year')">3rd Year</button>
 
-<button onclick="filterStudents('4th Year')">
-4th Year
-</button>
+<button onclick="filterStudents('4th Year')">4th Year</button>
 
 </div>
-
 
 <div class="bulk-tools">
 
@@ -863,7 +788,6 @@ Select All
 
 </label>
 
-
 <button
 class="delete-selected"
 id="deleteSelectedStudentsBtn"
@@ -875,11 +799,7 @@ disabled
 
 </button>
 
-
-<span
-class="selected-count"
-id="selectedStudentCount"
->
+<span class="selected-count" id="selectedStudentCount">
 
 0 selected
 
@@ -887,13 +807,9 @@ id="selectedStudentCount"
 
 </div>
 
-
 <div id="profileList"></div>
 
 </section>
-
-
-<!-- ================= FACULTY ================= -->
 
 <section id="faculty" class="section">
 
@@ -905,21 +821,11 @@ id="selectedStudentCount"
 
 <label>Name</label>
 
-<input
-type="text"
-id="facultyName"
-required
->
-
+<input type="text" id="facultyName" required>
 
 <label>Designation</label>
 
-<input
-type="text"
-id="designation"
-required
->
-
+<input type="text" id="designation" required>
 
 <label>Department</label>
 
@@ -929,27 +835,15 @@ id="facultyDepartment"
 value="Information Technology"
 >
 
-
 <label>Email</label>
 
-<input
-type="email"
-id="facultyEmail"
->
-
+<input type="email" id="facultyEmail">
 
 <label>Phone</label>
 
-<input
-type="text"
-id="facultyPhone"
->
+<input type="text" id="facultyPhone">
 
-
-<button
-class="primary"
-type="submit"
->
+<button class="primary" type="submit">
 
 💾 Save Faculty / Staff
 
@@ -959,12 +853,42 @@ type="submit"
 
 </div>
 
+<div class="bulk-tools">
+
+<label>
+
+<input
+type="checkbox"
+id="selectAllFaculty"
+onchange="toggleSelectAllFaculty(this)"
+>
+
+Select All
+
+</label>
+
+<button
+class="delete-selected"
+id="deleteSelectedFacultyBtn"
+onclick="deleteSelectedFaculty()"
+disabled
+>
+
+🗑️ Delete Selected
+
+</button>
+
+<span class="selected-count" id="selectedFacultyCount">
+
+0 selected
+
+</span>
+
+</div>
+
 <div id="facultyList"></div>
 
 </section>
-
-
-<!-- ================= ANNOUNCEMENTS ================= -->
 
 <section id="announcements" class="section">
 
@@ -976,34 +900,17 @@ type="submit"
 
 <label>Date</label>
 
-<input
-type="date"
-id="announcementDate"
-required
->
-
+<input type="date" id="announcementDate" required>
 
 <label>Title</label>
 
-<input
-type="text"
-id="announcementTitle"
-required
->
-
+<input type="text" id="announcementTitle" required>
 
 <label>Announcement</label>
 
-<textarea
-id="announcementText"
-required
-></textarea>
+<textarea id="announcementText" required></textarea>
 
-
-<button
-class="primary"
-type="submit"
->
+<button class="primary" type="submit">
 
 📢 Publish Announcement
 
@@ -1013,17 +920,46 @@ type="submit"
 
 </div>
 
+<div class="bulk-tools">
+
+<label>
+
+<input
+type="checkbox"
+id="selectAllAnnouncements"
+onchange="toggleSelectAllAnnouncements(this)"
+>
+
+Select All
+
+</label>
+
+<button
+class="delete-selected"
+id="deleteSelectedAnnouncementsBtn"
+onclick="deleteSelectedAnnouncements()"
+disabled
+>
+
+🗑️ Delete Selected
+
+</button>
+
+<span class="selected-count" id="selectedAnnouncementCount">
+
+0 selected
+
+</span>
+
+</div>
+
 <div id="announcementList"></div>
 
 </section>
 
-
-<!-- ================= HISTORY ================= -->
-
 <section id="history" class="section">
 
 <h2>🕒 Department Update History</h2>
-
 
 <div class="bulk-tools">
 
@@ -1039,7 +975,6 @@ Select All
 
 </label>
 
-
 <button
 class="delete-selected"
 id="deleteSelectedHistoryBtn"
@@ -1051,11 +986,7 @@ disabled
 
 </button>
 
-
-<span
-class="selected-count"
-id="selectedHistoryCount"
->
+<span class="selected-count" id="selectedHistoryCount">
 
 0 selected
 
@@ -1063,37 +994,23 @@ id="selectedHistoryCount"
 
 </div>
 
-
 <div id="historyList"></div>
 
 </section>
 
-
 </div>
-
 
 <footer>
 
-<h3>
-💻 Information Technology Department
-</h3>
+<h3>💻 Information Technology Department</h3>
 
-<p>
-Smart Department Management System
-</p>
+<p>Smart Department Management System</p>
 
-<p>
-Academic Data • Daily Activities • Faculty • Students
-</p>
+<p>Academic Data • Daily Activities • Faculty • Students</p>
 
 </footer>
 
-
 <script>
-
-/* =====================================================
-   VARIABLES
-===================================================== */
 
 let students = [];
 let faculty = [];
@@ -1104,11 +1021,6 @@ let history = [];
 
 let currentStudentFilter = "All";
 
-
-/* =====================================================
-   TODAY
-===================================================== */
-
 function getToday(){
 
     return new Date()
@@ -1116,11 +1028,6 @@ function getToday(){
     .split("T")[0];
 
 }
-
-
-/* =====================================================
-   ESCAPE HTML
-===================================================== */
 
 function escapeHTML(value){
 
@@ -1132,11 +1039,6 @@ function escapeHTML(value){
     .replaceAll("'","&#039;");
 
 }
-
-
-/* =====================================================
-   API
-===================================================== */
 
 async function api(url,options={}){
 
@@ -1153,7 +1055,6 @@ async function api(url,options={}){
             }
         );
 
-
     let data;
 
     try{
@@ -1167,7 +1068,6 @@ async function api(url,options={}){
 
     }
 
-
     if(!response.ok){
 
         throw new Error(
@@ -1178,15 +1078,9 @@ async function api(url,options={}){
 
     }
 
-
     return data;
 
 }
-
-
-/* =====================================================
-   SECTION
-===================================================== */
 
 function showSection(id){
 
@@ -1200,10 +1094,8 @@ function showSection(id){
 
     });
 
-
     const section =
         document.getElementById(id);
-
 
     if(section){
 
@@ -1213,15 +1105,27 @@ function showSection(id){
 
     }
 
-
     displayAll();
 
 }
 
+/* DASHBOARD YEAR CARD CLICK */
 
-/* =====================================================
-   LOAD DATABASE
-===================================================== */
+function openYearStudents(year){
+
+    showSection("studentRecords");
+
+    filterStudents(year);
+
+}
+
+/* DASHBOARD OTHER CARD CLICK */
+
+function openDashboardSection(sectionId){
+
+    showSection(sectionId);
+
+}
 
 async function loadAllData(){
 
@@ -1232,30 +1136,25 @@ async function loadAllData(){
                 "/api/students"
             );
 
-
         faculty =
             await api(
                 "/api/faculty"
             );
-
 
         dailyUpdates =
             await api(
                 "/api/daily-updates"
             );
 
-
         announcements =
             await api(
                 "/api/announcements"
             );
 
-
         history =
             await api(
                 "/api/history"
             );
-
 
         try{
 
@@ -1270,45 +1169,37 @@ async function loadAllData(){
 
         }
 
-
         students =
             Array.isArray(students)
             ? students
             : [];
-
 
         faculty =
             Array.isArray(faculty)
             ? faculty
             : [];
 
-
         dailyUpdates =
             Array.isArray(dailyUpdates)
             ? dailyUpdates
             : [];
-
 
         facultyDailyUpdates =
             Array.isArray(facultyDailyUpdates)
             ? facultyDailyUpdates
             : [];
 
-
         announcements =
             Array.isArray(announcements)
             ? announcements
             : [];
-
 
         history =
             Array.isArray(history)
             ? history
             : [];
 
-
         displayAll();
-
 
         console.log(
             "Database data loaded successfully ✅"
@@ -1317,10 +1208,7 @@ async function loadAllData(){
     }
     catch(error){
 
-        console.error(
-            error
-        );
-
+        console.error(error);
 
         alert(
             "Database data load failed:\n" +
@@ -1330,11 +1218,6 @@ async function loadAllData(){
     }
 
 }
-
-
-/* =====================================================
-   HISTORY ADD
-===================================================== */
 
 async function addHistory(message){
 
@@ -1359,7 +1242,6 @@ async function addHistory(message){
                 }
             );
 
-
         if(result.data){
 
             history.unshift(
@@ -1380,10 +1262,7 @@ async function addHistory(message){
 
 }
 
-
-/* =====================================================
-   STUDENT SAVE
-===================================================== */
+/* STUDENT SAVE */
 
 document
 .getElementById("studentForm")
@@ -1393,14 +1272,12 @@ document
 
         e.preventDefault();
 
-
         const file =
             document
             .getElementById(
                 "studentPhoto"
             )
             .files[0];
-
 
         async function saveStudent(photo){
 
@@ -1414,7 +1291,6 @@ document
                 .value
                 .trim(),
 
-
                 reg:
                 document
                 .getElementById(
@@ -1423,14 +1299,12 @@ document
                 .value
                 .trim(),
 
-
                 year:
                 document
                 .getElementById(
                     "studentYear"
                 )
                 .value,
-
 
                 section:
                 document
@@ -1440,7 +1314,6 @@ document
                 .value
                 .trim(),
 
-
                 email:
                 document
                 .getElementById(
@@ -1448,7 +1321,6 @@ document
                 )
                 .value
                 .trim(),
-
 
                 phone:
                 document
@@ -1458,9 +1330,7 @@ document
                 .value
                 .trim(),
 
-
                 photo:photo,
-
 
                 remarks:
                 document
@@ -1471,7 +1341,6 @@ document
                 .trim()
 
             };
-
 
             try{
 
@@ -1488,19 +1357,16 @@ document
                         }
                     );
 
-
                 if(result.success){
 
                     students.unshift(
                         result.data
                     );
 
-
                     await addHistory(
                         "Student added: " +
                         student.name
                     );
-
 
                     document
                     .getElementById(
@@ -1508,14 +1374,12 @@ document
                     )
                     .reset();
 
-
                     document
                     .getElementById(
                         "studentSaveStatus"
                     )
                     .innerHTML =
                     '<div class="status">✅ Student saved successfully!</div>';
-
 
                     displayAll();
 
@@ -1535,7 +1399,6 @@ document
                 ) +
                 '</div>';
 
-
                 alert(
                     "Student save failed:\n" +
                     error.message
@@ -1545,12 +1408,10 @@ document
 
         }
 
-
         if(file){
 
             const reader =
                 new FileReader();
-
 
             reader.onload =
                 function(){
@@ -1560,7 +1421,6 @@ document
                     );
 
                 };
-
 
             reader.readAsDataURL(
                 file
@@ -1576,16 +1436,12 @@ document
     }
 );
 
-
-/* =====================================================
-   STUDENT FILTER
-===================================================== */
+/* STUDENT FILTER */
 
 function filterStudents(year){
 
     currentStudentFilter =
         year;
-
 
     const data =
         year === "All"
@@ -1597,12 +1453,10 @@ function filterStudents(year){
             s.year === year
         );
 
-
     const list =
         document.getElementById(
             "profileList"
         );
-
 
     if(data.length === 0){
 
@@ -1614,7 +1468,6 @@ function filterStudents(year){
         return;
 
     }
-
 
     list.innerHTML =
     data.map(
@@ -1632,7 +1485,6 @@ function filterStudents(year){
                 onchange="updateStudentSelection()"
             >
 
-
             <div class="photo-box">
 
                 ${
@@ -1648,13 +1500,11 @@ function filterStudents(year){
 
             </div>
 
-
             <h2>
                 ${escapeHTML(
                     s.name || "-"
                 )}
             </h2>
-
 
             <div class="profile-info">
 
@@ -1665,14 +1515,12 @@ function filterStudents(year){
 
                 <br>
 
-
                 <b>Academic Year:</b>
                 ${escapeHTML(
                     s.year || "-"
                 )}
 
                 <br>
-
 
                 <b>Section:</b>
                 ${escapeHTML(
@@ -1681,14 +1529,12 @@ function filterStudents(year){
 
                 <br>
 
-
                 <b>Email:</b>
                 ${escapeHTML(
                     s.email || "-"
                 )}
 
                 <br>
-
 
                 <b>Phone:</b>
                 ${escapeHTML(
@@ -1697,7 +1543,6 @@ function filterStudents(year){
 
                 <br>
 
-
                 <b>Remarks:</b>
                 ${escapeHTML(
                     s.remarks || "-"
@@ -1705,9 +1550,7 @@ function filterStudents(year){
 
             </div>
 
-
             <br>
-
 
             <button
                 class="danger"
@@ -1723,19 +1566,11 @@ function filterStudents(year){
         `
     ).join("");
 
-
     updateStudentSelection();
 
 }
 
-
-/* =====================================================
-   STUDENT SELECT ALL
-===================================================== */
-
-function toggleSelectAllStudents(
-    master
-){
+function toggleSelectAllStudents(master){
 
     document
     .querySelectorAll(
@@ -1750,11 +1585,9 @@ function toggleSelectAllStudents(
         }
     );
 
-
     updateStudentSelection();
 
 }
-
 
 function updateStudentSelection(){
 
@@ -1765,13 +1598,11 @@ function updateStudentSelection(){
             )
         );
 
-
     const selected =
         boxes.filter(
             b =>
             b.checked
         );
-
 
     document
     .getElementById(
@@ -1781,7 +1612,6 @@ function updateStudentSelection(){
         selected.length +
         " selected";
 
-
     document
     .getElementById(
         "deleteSelectedStudentsBtn"
@@ -1789,18 +1619,15 @@ function updateStudentSelection(){
     .disabled =
         selected.length === 0;
 
-
     const master =
         document.getElementById(
             "selectAllStudents"
         );
 
-
     master.checked =
         boxes.length > 0 &&
         selected.length ===
         boxes.length;
-
 
     boxes.forEach(
         cb => {
@@ -1810,7 +1637,6 @@ function updateStudentSelection(){
                     "student-card-" +
                     cb.value
                 );
-
 
             if(card){
 
@@ -1826,11 +1652,6 @@ function updateStudentSelection(){
 
 }
 
-
-/* =====================================================
-   DELETE STUDENT
-===================================================== */
-
 async function deleteStudent(id){
 
     const student =
@@ -1840,13 +1661,11 @@ async function deleteStudent(id){
             Number(id)
         );
 
-
     if(!student){
 
         return;
 
     }
-
 
     if(
         !confirm(
@@ -1860,7 +1679,6 @@ async function deleteStudent(id){
 
     }
 
-
     try{
 
         const result =
@@ -1872,7 +1690,6 @@ async function deleteStudent(id){
                 }
             );
 
-
         if(result.success){
 
             students =
@@ -1882,12 +1699,10 @@ async function deleteStudent(id){
                     Number(id)
                 );
 
-
             await addHistory(
                 "Student deleted: " +
                 student.name
             );
-
 
             displayAll();
 
@@ -1905,11 +1720,6 @@ async function deleteStudent(id){
 
 }
 
-
-/* =====================================================
-   DELETE SELECTED STUDENTS
-===================================================== */
-
 async function deleteSelectedStudents(){
 
     const selected =
@@ -1918,7 +1728,6 @@ async function deleteSelectedStudents(){
                 ".select-student:checked"
             )
         );
-
 
     if(selected.length === 0){
 
@@ -1929,7 +1738,6 @@ async function deleteSelectedStudents(){
         return;
 
     }
-
 
     if(
         !confirm(
@@ -1943,7 +1751,6 @@ async function deleteSelectedStudents(){
 
     }
 
-
     for(
         const checkbox
         of selected
@@ -1955,22 +1762,17 @@ async function deleteSelectedStudents(){
 
     }
 
-
     document
     .getElementById(
         "selectAllStudents"
     )
     .checked = false;
 
-
     updateStudentSelection();
 
 }
 
-
-/* =====================================================
-   FACULTY SAVE
-===================================================== */
+/* FACULTY SAVE */
 
 document
 .getElementById("facultyForm")
@@ -1979,7 +1781,6 @@ document
     async function(e){
 
         e.preventDefault();
-
 
         const f = {
 
@@ -1991,7 +1792,6 @@ document
             .value
             .trim(),
 
-
             designation:
             document
             .getElementById(
@@ -1999,7 +1799,6 @@ document
             )
             .value
             .trim(),
-
 
             department:
             document
@@ -2009,7 +1808,6 @@ document
             .value
             .trim(),
 
-
             email:
             document
             .getElementById(
@@ -2017,7 +1815,6 @@ document
             )
             .value
             .trim(),
-
 
             phone:
             document
@@ -2028,7 +1825,6 @@ document
             .trim()
 
         };
-
 
         try{
 
@@ -2043,22 +1839,18 @@ document
                     }
                 );
 
-
             if(result.success){
 
                 faculty.unshift(
                     result.data
                 );
 
-
                 await addHistory(
                     "Faculty / Staff added: " +
                     f.name
                 );
 
-
                 this.reset();
-
 
                 document
                 .getElementById(
@@ -2067,9 +1859,7 @@ document
                 .value =
                     "Information Technology";
 
-
                 displayAll();
-
 
                 alert(
                     "Faculty / Staff saved successfully!"
@@ -2090,11 +1880,6 @@ document
     }
 );
 
-
-/* =====================================================
-   FACULTY DISPLAY
-===================================================== */
-
 function displayFaculty(){
 
     const list =
@@ -2102,22 +1887,32 @@ function displayFaculty(){
             "facultyList"
         );
 
-
     if(faculty.length === 0){
 
         list.innerHTML =
         '<div class="empty">No Faculty / Staff records yet.</div>';
 
+        updateFacultySelection();
+
         return;
 
     }
-
 
     list.innerHTML =
     faculty.map(
         f => `
 
-        <div class="record">
+        <div
+            class="record"
+            id="faculty-card-${f.id}"
+        >
+
+            <input
+                type="checkbox"
+                class="select-faculty"
+                value="${f.id}"
+                onchange="updateFacultySelection()"
+            >
 
             <h3>
                 👨‍🏫
@@ -2126,14 +1921,12 @@ function displayFaculty(){
                 )}
             </h3>
 
-
             <b>Designation:</b>
             ${escapeHTML(
                 f.designation || "-"
             )}
 
             <br>
-
 
             <b>Department:</b>
             ${escapeHTML(
@@ -2142,7 +1935,6 @@ function displayFaculty(){
 
             <br>
 
-
             <b>Email:</b>
             ${escapeHTML(
                 f.email || "-"
@@ -2150,14 +1942,12 @@ function displayFaculty(){
 
             <br>
 
-
             <b>Phone:</b>
             ${escapeHTML(
                 f.phone || "-"
             )}
 
             <br><br>
-
 
             <button
                 class="danger"
@@ -2173,12 +1963,91 @@ function displayFaculty(){
         `
     ).join("");
 
+    updateFacultySelection();
+
 }
 
+function toggleSelectAllFaculty(master){
 
-/* =====================================================
-   DELETE FACULTY
-===================================================== */
+    document
+    .querySelectorAll(
+        ".select-faculty"
+    )
+    .forEach(
+        cb => {
+
+            cb.checked =
+                master.checked;
+
+        }
+    );
+
+    updateFacultySelection();
+
+}
+
+function updateFacultySelection(){
+
+    const boxes =
+        Array.from(
+            document.querySelectorAll(
+                ".select-faculty"
+            )
+        );
+
+    const selected =
+        boxes.filter(
+            b =>
+            b.checked
+        );
+
+    document
+    .getElementById(
+        "selectedFacultyCount"
+    )
+    .innerText =
+        selected.length +
+        " selected";
+
+    document
+    .getElementById(
+        "deleteSelectedFacultyBtn"
+    )
+    .disabled =
+        selected.length === 0;
+
+    const master =
+        document.getElementById(
+            "selectAllFaculty"
+        );
+
+    master.checked =
+        boxes.length > 0 &&
+        selected.length ===
+        boxes.length;
+
+    boxes.forEach(
+        cb => {
+
+            const card =
+                document.getElementById(
+                    "faculty-card-" +
+                    cb.value
+                );
+
+            if(card){
+
+                card.classList.toggle(
+                    "selected",
+                    cb.checked
+                );
+
+            }
+
+        }
+    );
+
+}
 
 async function deleteFaculty(id){
 
@@ -2189,13 +2058,11 @@ async function deleteFaculty(id){
             Number(id)
         );
 
-
     if(!f){
 
         return;
 
     }
-
 
     if(
         !confirm(
@@ -2206,7 +2073,6 @@ async function deleteFaculty(id){
         return;
 
     }
-
 
     try{
 
@@ -2219,7 +2085,6 @@ async function deleteFaculty(id){
                 }
             );
 
-
         if(result.success){
 
             faculty =
@@ -2229,12 +2094,10 @@ async function deleteFaculty(id){
                     Number(id)
                 );
 
-
             await addHistory(
                 "Faculty / Staff deleted: " +
                 f.name
             );
-
 
             displayAll();
 
@@ -2252,10 +2115,89 @@ async function deleteFaculty(id){
 
 }
 
+async function deleteSelectedFaculty(){
 
-/* =====================================================
-   STUDENT DAILY SAVE
-===================================================== */
+    const selected =
+        Array.from(
+            document.querySelectorAll(
+                ".select-faculty:checked"
+            )
+        );
+
+    if(selected.length === 0){
+
+        alert(
+            "Please select Faculty / Staff records first."
+        );
+
+        return;
+
+    }
+
+    if(
+        !confirm(
+            "Delete " +
+            selected.length +
+            " selected Faculty / Staff record(s)?"
+        )
+    ){
+
+        return;
+
+    }
+
+    try{
+
+        for(
+            const checkbox
+            of selected
+        ){
+
+            await api(
+                "/api/faculty/" +
+                checkbox.value,
+                {
+                    method:"DELETE"
+                }
+            );
+
+        }
+
+        const ids =
+            selected.map(
+                cb =>
+                Number(cb.value)
+            );
+
+        faculty =
+            faculty.filter(
+                f =>
+                !ids.includes(
+                    Number(f.id)
+                )
+            );
+
+        document
+        .getElementById(
+            "selectAllFaculty"
+        )
+        .checked = false;
+
+        displayAll();
+
+    }
+    catch(error){
+
+        alert(
+            "Faculty delete failed:\n" +
+            error.message
+        );
+
+    }
+
+}
+
+/* STUDENT DAILY SAVE */
 
 document
 .getElementById(
@@ -2267,7 +2209,6 @@ document
 
         e.preventDefault();
 
-
         const update = {
 
             date:
@@ -2277,7 +2218,6 @@ document
             )
             .value,
 
-
             student:
             document
             .getElementById(
@@ -2285,7 +2225,6 @@ document
             )
             .value
             .trim(),
-
 
             register:
             document
@@ -2295,7 +2234,6 @@ document
             .value
             .trim(),
 
-
             year:
             document
             .getElementById(
@@ -2303,14 +2241,12 @@ document
             )
             .value,
 
-
             activity:
             document
             .getElementById(
                 "activityType"
             )
             .value,
-
 
             description:
             document
@@ -2321,7 +2257,6 @@ document
             .trim()
 
         };
-
 
         try{
 
@@ -2338,22 +2273,18 @@ document
                     }
                 );
 
-
             if(result.success){
 
                 dailyUpdates.unshift(
                     result.data
                 );
 
-
                 await addHistory(
                     "Student Daily Update added: " +
                     update.student
                 );
 
-
                 this.reset();
-
 
                 document
                 .getElementById(
@@ -2362,9 +2293,7 @@ document
                 .value =
                     getToday();
 
-
                 displayAll();
-
 
                 alert(
                     "Student Daily Update saved successfully!"
@@ -2385,11 +2314,6 @@ document
     }
 );
 
-
-/* =====================================================
-   STUDENT DAILY DISPLAY
-===================================================== */
-
 function displayDaily(){
 
     const list =
@@ -2397,16 +2321,16 @@ function displayDaily(){
             "dailyList"
         );
 
-
     if(dailyUpdates.length === 0){
 
         list.innerHTML =
         '<div class="empty">No Student Daily Updates yet.</div>';
 
+        updateDailySelection();
+
         return;
 
     }
-
 
     list.innerHTML =
     dailyUpdates
@@ -2415,7 +2339,17 @@ function displayDaily(){
     .map(
         d => `
 
-        <div class="record">
+        <div
+            class="record"
+            id="daily-card-${d.id}"
+        >
+
+            <input
+                type="checkbox"
+                class="select-daily"
+                value="${d.id}"
+                onchange="updateDailySelection()"
+            >
 
             <h3>
                 📅
@@ -2424,14 +2358,12 @@ function displayDaily(){
                 )}
             </h3>
 
-
             <b>Student:</b>
             ${escapeHTML(
                 d.student || "-"
             )}
 
             <br>
-
 
             <b>Register Number:</b>
             ${escapeHTML(
@@ -2440,14 +2372,12 @@ function displayDaily(){
 
             <br>
 
-
             <b>Year:</b>
             ${escapeHTML(
                 d.year || "-"
             )}
 
             <br>
-
 
             <b>Activity:</b>
             ${escapeHTML(
@@ -2456,23 +2386,114 @@ function displayDaily(){
 
             <br>
 
-
             <b>Description:</b>
             ${escapeHTML(
                 d.description || "-"
             )}
+
+            <br><br>
+
+            <button
+                class="danger"
+                onclick="deleteDailyUpdate(${d.id})"
+            >
+
+                🗑 Delete
+
+            </button>
 
         </div>
 
         `
     ).join("");
 
+    updateDailySelection();
+
 }
 
+function toggleSelectAllDaily(master){
 
-/* =====================================================
-   FACULTY DAILY SAVE
-===================================================== */
+    document
+    .querySelectorAll(
+        ".select-daily"
+    )
+    .forEach(
+        cb => {
+
+            cb.checked =
+                master.checked;
+
+        }
+    );
+
+    updateDailySelection();
+
+}
+
+function updateDailySelection(){
+
+    const boxes =
+        Array.from(
+            document.querySelectorAll(
+                ".select-daily"
+            )
+        );
+
+    const selected =
+        boxes.filter(
+            b =>
+            b.checked
+        );
+
+    document
+    .getElementById(
+        "selectedDailyCount"
+    )
+    .innerText =
+        selected.length +
+        " selected";
+
+    document
+    .getElementById(
+        "deleteSelectedDailyBtn"
+    )
+    .disabled =
+        selected.length === 0;
+
+    const master =
+        document.getElementById(
+            "selectAllDaily"
+        );
+
+    master.checked =
+        boxes.length > 0 &&
+        selected.length ===
+        boxes.length;
+
+    boxes.forEach(
+        cb => {
+
+            const card =
+                document.getElementById(
+                    "daily-card-" +
+                    cb.value
+                );
+
+            if(card){
+
+                card.classList.toggle(
+                    "selected",
+                    cb.checked
+                );
+
+            }
+
+        }
+    );
+
+}
+
+/* FACULTY DAILY SAVE */
 
 document
 .getElementById(
@@ -2484,7 +2505,6 @@ document
 
         e.preventDefault();
 
-
         const update = {
 
             date:
@@ -2494,8 +2514,7 @@ document
             )
             .value,
 
-
-            name:
+            faculty_staff:
             document
             .getElementById(
                 "facultyDailyName"
@@ -2503,23 +2522,12 @@ document
             .value
             .trim(),
 
-
-            designation:
-            document
-            .getElementById(
-                "facultyDailyDesignation"
-            )
-            .value
-            .trim(),
-
-
-            activity:
+            activity_type:
             document
             .getElementById(
                 "facultyActivity"
             )
             .value,
-
 
             description:
             document
@@ -2530,7 +2538,6 @@ document
             .trim()
 
         };
-
 
         try{
 
@@ -2547,22 +2554,18 @@ document
                     }
                 );
 
-
             if(result.success){
 
                 facultyDailyUpdates.unshift(
                     result.data
                 );
 
-
                 await addHistory(
                     "Faculty Daily Update added: " +
-                    update.name
+                    update.faculty_staff
                 );
 
-
                 this.reset();
-
 
                 document
                 .getElementById(
@@ -2571,9 +2574,7 @@ document
                 .value =
                     getToday();
 
-
                 displayAll();
-
 
                 alert(
                     "Faculty Daily Update saved successfully!"
@@ -2594,10 +2595,7 @@ document
     }
 );
 
-
-/* =====================================================
-   FACULTY DAILY DISPLAY
-===================================================== */
+/* FACULTY DAILY DISPLAY */
 
 function displayFacultyDaily(){
 
@@ -2606,7 +2604,6 @@ function displayFacultyDaily(){
             "facultyDailyList"
         );
 
-
     if(
         facultyDailyUpdates.length === 0
     ){
@@ -2614,10 +2611,11 @@ function displayFacultyDaily(){
         list.innerHTML =
         '<div class="empty">No Faculty Daily Updates yet.</div>';
 
+        updateFacultyDailySelection();
+
         return;
 
     }
-
 
     list.innerHTML =
     facultyDailyUpdates
@@ -2626,15 +2624,26 @@ function displayFacultyDaily(){
     .map(
         f => `
 
-        <div class="record">
+        <div
+            class="record"
+            id="faculty-daily-card-${f.id}"
+        >
+
+            <input
+                type="checkbox"
+                class="select-faculty-daily"
+                value="${f.id}"
+                onchange="updateFacultyDailySelection()"
+            >
 
             <h3>
                 👨‍🏫
                 ${escapeHTML(
-                    f.name || "-"
+                    f.faculty_staff ||
+                    f.name ||
+                    "-"
                 )}
             </h3>
-
 
             <b>Date:</b>
             ${escapeHTML(
@@ -2643,39 +2652,266 @@ function displayFacultyDaily(){
 
             <br>
 
-
-            <b>Designation:</b>
-            ${escapeHTML(
-                f.designation || "-"
-            )}
-
-            <br>
-
-
             <b>Activity:</b>
             ${escapeHTML(
-                f.activity || "-"
+                f.activity_type ||
+                f.activity ||
+                "-"
             )}
 
             <br>
-
 
             <b>Description:</b>
             ${escapeHTML(
                 f.description || "-"
             )}
 
+            <br><br>
+
+            <button
+                class="danger"
+                onclick="deleteFacultyDailyUpdate(${f.id})"
+            >
+
+                🗑 Delete
+
+            </button>
+
         </div>
 
         `
     ).join("");
 
+    updateFacultyDailySelection();
+
 }
 
+function toggleSelectAllFacultyDaily(master){
 
-/* =====================================================
-   ANNOUNCEMENT SAVE
-===================================================== */
+    document
+    .querySelectorAll(
+        ".select-faculty-daily"
+    )
+    .forEach(
+        cb => {
+
+            cb.checked =
+                master.checked;
+
+        }
+    );
+
+    updateFacultyDailySelection();
+
+}
+
+function updateFacultyDailySelection(){
+
+    const boxes =
+        Array.from(
+            document.querySelectorAll(
+                ".select-faculty-daily"
+            )
+        );
+
+    const selected =
+        boxes.filter(
+            b =>
+            b.checked
+        );
+
+    document
+    .getElementById(
+        "selectedFacultyDailyCount"
+    )
+    .innerText =
+        selected.length +
+        " selected";
+
+    document
+    .getElementById(
+        "deleteSelectedFacultyDailyBtn"
+    )
+    .disabled =
+        selected.length === 0;
+
+    const master =
+        document.getElementById(
+            "selectAllFacultyDaily"
+        );
+
+    master.checked =
+        boxes.length > 0 &&
+        selected.length ===
+        boxes.length;
+
+    boxes.forEach(
+        cb => {
+
+            const card =
+                document.getElementById(
+                    "faculty-daily-card-" +
+                    cb.value
+                );
+
+            if(card){
+
+                card.classList.toggle(
+                    "selected",
+                    cb.checked
+                );
+
+            }
+
+        }
+    );
+
+}
+
+async function deleteFacultyDailyUpdate(id){
+
+    const item =
+        facultyDailyUpdates.find(
+            f =>
+            Number(f.id) ===
+            Number(id)
+        );
+
+    if(!item){
+
+        return;
+
+    }
+
+    if(
+        !confirm(
+            "Delete this Faculty Daily Update?"
+        )
+    ){
+
+        return;
+
+    }
+
+    try{
+
+        const result =
+            await api(
+                "/api/faculty-daily-updates/" +
+                id,
+                {
+                    method:"DELETE"
+                }
+            );
+
+        if(result.success){
+
+            facultyDailyUpdates =
+                facultyDailyUpdates.filter(
+                    f =>
+                    Number(f.id) !==
+                    Number(id)
+                );
+
+            displayAll();
+
+        }
+
+    }
+    catch(error){
+
+        alert(
+            "Delete failed:\n" +
+            error.message
+        );
+
+    }
+
+}
+
+async function deleteSelectedFacultyDaily(){
+
+    const selected =
+        Array.from(
+            document.querySelectorAll(
+                ".select-faculty-daily:checked"
+            )
+        );
+
+    if(selected.length === 0){
+
+        alert(
+            "Please select Faculty Daily Updates first."
+        );
+
+        return;
+
+    }
+
+    if(
+        !confirm(
+            "Delete " +
+            selected.length +
+            " selected Faculty Daily Update(s)?"
+        )
+    ){
+
+        return;
+
+    }
+
+    try{
+
+        for(
+            const checkbox
+            of selected
+        ){
+
+            await api(
+                "/api/faculty-daily-updates/" +
+                checkbox.value,
+                {
+                    method:"DELETE"
+                }
+            );
+
+        }
+
+        const ids =
+            selected.map(
+                cb =>
+                Number(cb.value)
+            );
+
+        facultyDailyUpdates =
+            facultyDailyUpdates.filter(
+                f =>
+                !ids.includes(
+                    Number(f.id)
+                )
+            );
+
+        document
+        .getElementById(
+            "selectAllFacultyDaily"
+        )
+        .checked = false;
+
+        displayAll();
+
+    }
+    catch(error){
+
+        alert(
+            "Faculty Daily Update delete failed:\n" +
+            error.message
+        );
+
+    }
+
+}
+
+/* ANNOUNCEMENT SAVE */
 
 document
 .getElementById(
@@ -2687,7 +2923,6 @@ document
 
         e.preventDefault();
 
-
         const a = {
 
             date:
@@ -2697,7 +2932,6 @@ document
             )
             .value,
 
-
             title:
             document
             .getElementById(
@@ -2705,7 +2939,6 @@ document
             )
             .value
             .trim(),
-
 
             text:
             document
@@ -2716,7 +2949,6 @@ document
             .trim()
 
         };
-
 
         try{
 
@@ -2731,22 +2963,18 @@ document
                     }
                 );
 
-
             if(result.success){
 
                 announcements.unshift(
                     result.data
                 );
 
-
                 await addHistory(
                     "Announcement added: " +
                     a.title
                 );
 
-
                 this.reset();
-
 
                 document
                 .getElementById(
@@ -2755,9 +2983,7 @@ document
                 .value =
                     getToday();
 
-
                 displayAll();
-
 
                 alert(
                     "Announcement published successfully!"
@@ -2778,11 +3004,6 @@ document
     }
 );
 
-
-/* =====================================================
-   ANNOUNCEMENT DISPLAY
-===================================================== */
-
 function displayAnnouncements(){
 
     const list =
@@ -2790,16 +3011,16 @@ function displayAnnouncements(){
             "announcementList"
         );
 
-
     if(announcements.length === 0){
 
         list.innerHTML =
         '<div class="empty">No announcements yet.</div>';
 
+        updateAnnouncementSelection();
+
         return;
 
     }
-
 
     list.innerHTML =
     announcements
@@ -2808,7 +3029,17 @@ function displayAnnouncements(){
     .map(
         a => `
 
-        <div class="record">
+        <div
+            class="record"
+            id="announcement-card-${a.id}"
+        >
+
+            <input
+                type="checkbox"
+                class="select-announcement"
+                value="${a.id}"
+                onchange="updateAnnouncementSelection()"
+            >
 
             <h3>
                 📢
@@ -2817,7 +3048,6 @@ function displayAnnouncements(){
                 )}
             </h3>
 
-
             <b>Date:</b>
             ${escapeHTML(
                 a.date || "-"
@@ -2825,22 +3055,403 @@ function displayAnnouncements(){
 
             <br><br>
 
-
             ${escapeHTML(
                 a.text || "-"
             )}
+
+            <br><br>
+
+            <button
+                class="danger"
+                onclick="deleteAnnouncement(${a.id})"
+            >
+
+                🗑 Delete
+
+            </button>
 
         </div>
 
         `
     ).join("");
 
+    updateAnnouncementSelection();
+
 }
 
+function toggleSelectAllAnnouncements(master){
 
-/* =====================================================
-   HISTORY DISPLAY
-===================================================== */
+    document
+    .querySelectorAll(
+        ".select-announcement"
+    )
+    .forEach(
+        cb => {
+
+            cb.checked =
+                master.checked;
+
+        }
+    );
+
+    updateAnnouncementSelection();
+
+}
+
+function updateAnnouncementSelection(){
+
+    const boxes =
+        Array.from(
+            document.querySelectorAll(
+                ".select-announcement"
+            )
+        );
+
+    const selected =
+        boxes.filter(
+            b =>
+            b.checked
+        );
+
+    document
+    .getElementById(
+        "selectedAnnouncementCount"
+    )
+    .innerText =
+        selected.length +
+        " selected";
+
+    document
+    .getElementById(
+        "deleteSelectedAnnouncementsBtn"
+    )
+    .disabled =
+        selected.length === 0;
+
+    const master =
+        document.getElementById(
+            "selectAllAnnouncements"
+        );
+
+    master.checked =
+        boxes.length > 0 &&
+        selected.length ===
+        boxes.length;
+
+    boxes.forEach(
+        cb => {
+
+            const card =
+                document.getElementById(
+                    "announcement-card-" +
+                    cb.value
+                );
+
+            if(card){
+
+                card.classList.toggle(
+                    "selected",
+                    cb.checked
+                );
+
+            }
+
+        }
+    );
+
+}
+
+/* DELETE STUDENT DAILY UPDATE */
+
+async function deleteDailyUpdate(id){
+
+    const item =
+        dailyUpdates.find(
+            d =>
+            Number(d.id) ===
+            Number(id)
+        );
+
+    if(!item){
+
+        return;
+
+    }
+
+    if(
+        !confirm(
+            "Delete this Student Daily Update?"
+        )
+    ){
+
+        return;
+
+    }
+
+    try{
+
+        const result =
+            await api(
+                "/api/daily-updates/" +
+                id,
+                {
+                    method:"DELETE"
+                }
+            );
+
+        if(result.success){
+
+            dailyUpdates =
+                dailyUpdates.filter(
+                    d =>
+                    Number(d.id) !==
+                    Number(id)
+                );
+
+            displayAll();
+
+        }
+
+    }
+    catch(error){
+
+        alert(
+            "Delete failed:\n" +
+            error.message
+        );
+
+    }
+
+}
+
+async function deleteSelectedDaily(){
+
+    const selected =
+        Array.from(
+            document.querySelectorAll(
+                ".select-daily:checked"
+            )
+        );
+
+    if(selected.length === 0){
+
+        alert(
+            "Please select Student Daily Updates first."
+        );
+
+        return;
+
+    }
+
+    if(
+        !confirm(
+            "Delete " +
+            selected.length +
+            " selected Student Daily Update(s)?"
+        )
+    ){
+
+        return;
+
+    }
+
+    try{
+
+        for(
+            const checkbox
+            of selected
+        ){
+
+            await api(
+                "/api/daily-updates/" +
+                checkbox.value,
+                {
+                    method:"DELETE"
+                }
+            );
+
+        }
+
+        const ids =
+            selected.map(
+                cb =>
+                Number(cb.value)
+            );
+
+        dailyUpdates =
+            dailyUpdates.filter(
+                d =>
+                !ids.includes(
+                    Number(d.id)
+                )
+            );
+
+        document
+        .getElementById(
+            "selectAllDaily"
+        )
+        .checked = false;
+
+        displayAll();
+
+    }
+    catch(error){
+
+        alert(
+            "Student Daily Update delete failed:\n" +
+            error.message
+        );
+
+    }
+
+}
+
+/* DELETE ANNOUNCEMENT */
+
+async function deleteAnnouncement(id){
+
+    const item =
+        announcements.find(
+            a =>
+            Number(a.id) ===
+            Number(id)
+        );
+
+    if(!item){
+
+        return;
+
+    }
+
+    if(
+        !confirm(
+            "Delete this Announcement?"
+        )
+    ){
+
+        return;
+
+    }
+
+    try{
+
+        const result =
+            await api(
+                "/api/announcements/" +
+                id,
+                {
+                    method:"DELETE"
+                }
+            );
+
+        if(result.success){
+
+            announcements =
+                announcements.filter(
+                    a =>
+                    Number(a.id) !==
+                    Number(id)
+                );
+
+            displayAll();
+
+        }
+
+    }
+    catch(error){
+
+        alert(
+            "Delete failed:\n" +
+            error.message
+        );
+
+    }
+
+}
+
+async function deleteSelectedAnnouncements(){
+
+    const selected =
+        Array.from(
+            document.querySelectorAll(
+                ".select-announcement:checked"
+            )
+        );
+
+    if(selected.length === 0){
+
+        alert(
+            "Please select Announcements first."
+        );
+
+        return;
+
+    }
+
+    if(
+        !confirm(
+            "Delete " +
+            selected.length +
+            " selected announcement(s)?"
+        )
+    ){
+
+        return;
+
+    }
+
+    try{
+
+        for(
+            const checkbox
+            of selected
+        ){
+
+            await api(
+                "/api/announcements/" +
+                checkbox.value,
+                {
+                    method:"DELETE"
+                }
+            );
+
+        }
+
+        const ids =
+            selected.map(
+                cb =>
+                Number(cb.value)
+            );
+
+        announcements =
+            announcements.filter(
+                a =>
+                !ids.includes(
+                    Number(a.id)
+                )
+            );
+
+        document
+        .getElementById(
+            "selectAllAnnouncements"
+        )
+        .checked = false;
+
+        displayAll();
+
+    }
+    catch(error){
+
+        alert(
+            "Announcement delete failed:\n" +
+            error.message
+        );
+
+    }
+
+}
+
+/* HISTORY DISPLAY */
 
 function displayHistory(){
 
@@ -2848,7 +3459,6 @@ function displayHistory(){
         document.getElementById(
             "historyList"
         );
-
 
     if(history.length === 0){
 
@@ -2860,7 +3470,6 @@ function displayHistory(){
         return;
 
     }
-
 
     list.innerHTML =
     history
@@ -2881,16 +3490,13 @@ function displayHistory(){
                 onchange="updateHistorySelection()"
             >
 
-
             <b>
                 ${escapeHTML(
                     h.message || "-"
                 )}
             </b>
 
-
             <br>
-
 
             <small>
                 ${escapeHTML(
@@ -2905,19 +3511,11 @@ function displayHistory(){
         `
     ).join("");
 
-
     updateHistorySelection();
 
 }
 
-
-/* =====================================================
-   HISTORY SELECT ALL
-===================================================== */
-
-function toggleSelectAllHistory(
-    master
-){
+function toggleSelectAllHistory(master){
 
     document
     .querySelectorAll(
@@ -2932,15 +3530,9 @@ function toggleSelectAllHistory(
         }
     );
 
-
     updateHistorySelection();
 
 }
-
-
-/* =====================================================
-   HISTORY SELECTION
-===================================================== */
 
 function updateHistorySelection(){
 
@@ -2951,13 +3543,11 @@ function updateHistorySelection(){
             )
         );
 
-
     const selected =
         boxes.filter(
             b =>
             b.checked
         );
-
 
     document
     .getElementById(
@@ -2967,7 +3557,6 @@ function updateHistorySelection(){
         selected.length +
         " selected";
 
-
     document
     .getElementById(
         "deleteSelectedHistoryBtn"
@@ -2975,18 +3564,15 @@ function updateHistorySelection(){
     .disabled =
         selected.length === 0;
 
-
     const master =
         document.getElementById(
             "selectAllHistory"
         );
 
-
     master.checked =
         boxes.length > 0 &&
         selected.length ===
         boxes.length;
-
 
     boxes.forEach(
         cb => {
@@ -2996,7 +3582,6 @@ function updateHistorySelection(){
                     "history-card-" +
                     cb.value
                 );
-
 
             if(card){
 
@@ -3012,11 +3597,6 @@ function updateHistorySelection(){
 
 }
 
-
-/* =====================================================
-   DELETE SELECTED HISTORY
-===================================================== */
-
 async function deleteSelectedHistory(){
 
     const selected =
@@ -3025,7 +3605,6 @@ async function deleteSelectedHistory(){
                 ".select-history:checked"
             )
         );
-
 
     if(selected.length === 0){
 
@@ -3036,7 +3615,6 @@ async function deleteSelectedHistory(){
         return;
 
     }
-
 
     if(
         !confirm(
@@ -3049,7 +3627,6 @@ async function deleteSelectedHistory(){
         return;
 
     }
-
 
     try{
 
@@ -3068,13 +3645,11 @@ async function deleteSelectedHistory(){
 
         }
 
-
         const ids =
             selected.map(
                 cb =>
                 Number(cb.value)
             );
-
 
         history =
             history.filter(
@@ -3084,13 +3659,11 @@ async function deleteSelectedHistory(){
                 )
             );
 
-
         document
         .getElementById(
             "selectAllHistory"
         )
         .checked = false;
-
 
         displayHistory();
 
@@ -3106,10 +3679,7 @@ async function deleteSelectedHistory(){
 
 }
 
-
-/* =====================================================
-   DASHBOARD
-===================================================== */
+/* DASHBOARD */
 
 function updateDashboard(){
 
@@ -3120,14 +3690,12 @@ function updateDashboard(){
     .innerText =
         students.length;
 
-
     document
     .getElementById(
         "facultyCount"
     )
     .innerText =
         faculty.length;
-
 
     document
     .getElementById(
@@ -3136,7 +3704,6 @@ function updateDashboard(){
     .innerText =
         dailyUpdates.length;
 
-
     document
     .getElementById(
         "facultyDailyCount"
@@ -3144,14 +3711,12 @@ function updateDashboard(){
     .innerText =
         facultyDailyUpdates.length;
 
-
     document
     .getElementById(
         "announcementCount"
     )
     .innerText =
         announcements.length;
-
 
     document
     .getElementById(
@@ -3164,7 +3729,6 @@ function updateDashboard(){
             "1st Year"
         ).length;
 
-
     document
     .getElementById(
         "year2Count"
@@ -3176,7 +3740,6 @@ function updateDashboard(){
             "2nd Year"
         ).length;
 
-
     document
     .getElementById(
         "year3Count"
@@ -3187,7 +3750,6 @@ function updateDashboard(){
             s.year ===
             "3rd Year"
         ).length;
-
 
     document
     .getElementById(
@@ -3202,10 +3764,7 @@ function updateDashboard(){
 
 }
 
-
-/* =====================================================
-   DISPLAY ALL
-===================================================== */
+/* DISPLAY ALL */
 
 function displayAll(){
 
@@ -3227,10 +3786,7 @@ function displayAll(){
 
 }
 
-
-/* =====================================================
-   DEFAULT DATES
-===================================================== */
+/* DEFAULT DATES */
 
 document
 .getElementById(
@@ -3239,14 +3795,12 @@ document
 .value =
     getToday();
 
-
 document
 .getElementById(
     "facultyDailyDate"
 )
 .value =
     getToday();
-
 
 document
 .getElementById(
@@ -3255,10 +3809,7 @@ document
 .value =
     getToday();
 
-
-/* =====================================================
-   START
-===================================================== */
+/* START */
 
 async function startApplication(){
 
@@ -3269,13 +3820,11 @@ async function startApplication(){
                 "/api/database-status"
             );
 
-
         if(result.connected){
 
             console.log(
                 "Database Connected ✅"
             );
-
 
             await loadAllData();
 
@@ -3297,7 +3846,6 @@ async function startApplication(){
             "Make sure node server.js is running."
         );
 
-
         console.error(
             error
         );
@@ -3305,7 +3853,6 @@ async function startApplication(){
     }
 
 }
-
 
 startApplication();
 

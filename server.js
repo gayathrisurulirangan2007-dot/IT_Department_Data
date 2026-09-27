@@ -5,7 +5,7 @@ require("dotenv").config();
 const { createClient } = require("@supabase/supabase-js");
 
 const app = express();
-const PORT=process.env.PORT||3000;
+const PORT = process.env.PORT || 3000;
 
 // ===============================
 // SUPABASE
@@ -132,7 +132,6 @@ app.delete("/api/students/:id", async (req, res) => {
 
 // ===============================
 // FACULTY / STAFF
-// TABLE: faculty_staff
 // ===============================
 
 app.get("/api/faculty", async (req, res) => {
@@ -199,7 +198,6 @@ app.delete("/api/faculty/:id", async (req, res) => {
 
 // ===============================
 // STUDENT DAILY UPDATES
-// TABLE: student_daily_updates
 // ===============================
 
 app.get("/api/daily-updates", async (req, res) => {
@@ -222,9 +220,19 @@ app.get("/api/daily-updates", async (req, res) => {
 
 app.post("/api/daily-updates", async (req, res) => {
     try {
+
+        const updateData = {
+            date: req.body.date,
+            academic_year:
+                req.body.academic_year || req.body.year,
+            activity_type:
+                req.body.activity_type || req.body.activity,
+            description: req.body.description
+        };
+
         const { data, error } = await supabase
             .from("student_daily_updates")
-            .insert([req.body])
+            .insert([updateData])
             .select()
             .single();
 
@@ -266,7 +274,6 @@ app.delete("/api/daily-updates/:id", async (req, res) => {
 
 // ===============================
 // FACULTY DAILY UPDATES
-// TABLE: faculty_daily_updates
 // ===============================
 
 app.get("/api/faculty-daily-updates", async (req, res) => {
@@ -289,9 +296,17 @@ app.get("/api/faculty-daily-updates", async (req, res) => {
 
 app.post("/api/faculty-daily-updates", async (req, res) => {
     try {
+
+        const updateData = {
+            date: req.body.date,
+            faculty_staff: req.body.faculty_staff,
+            activity_type: req.body.activity_type,
+            description: req.body.description
+        };
+
         const { data, error } = await supabase
             .from("faculty_daily_updates")
-            .insert([req.body])
+            .insert([updateData])
             .select()
             .single();
 
@@ -356,9 +371,16 @@ app.get("/api/announcements", async (req, res) => {
 
 app.post("/api/announcements", async (req, res) => {
     try {
+
+        const announcementData = {
+            date: req.body.date,
+            title: req.body.title,
+            content: req.body.content || req.body.text
+        };
+
         const { data, error } = await supabase
             .from("announcements")
-            .insert([req.body])
+            .insert([announcementData])
             .select()
             .single();
 
@@ -366,7 +388,10 @@ app.post("/api/announcements", async (req, res) => {
 
         res.json({
             success: true,
-            data: data
+            data: {
+                ...data,
+                text: data.content
+            }
         });
 
     } catch (error) {
@@ -400,7 +425,6 @@ app.delete("/api/announcements/:id", async (req, res) => {
 
 // ===============================
 // HISTORY
-// TABLE: update_history
 // ===============================
 
 app.get("/api/history", async (req, res) => {
@@ -480,10 +504,8 @@ app.get("/", (req, res) => {
 // ===============================
 
 app.listen(PORT, () => {
-
     console.log("======================================");
     console.log("IT Department Management System");
     console.log("Server running on port " + PORT);
     console.log("======================================");
-
 });
