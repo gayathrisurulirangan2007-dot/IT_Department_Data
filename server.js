@@ -223,10 +223,10 @@ app.post("/api/daily-updates", async (req, res) => {
 
         const updateData = {
             date: req.body.date,
-            academic_year:
-                req.body.academic_year || req.body.year,
-            activity_type:
-                req.body.activity_type || req.body.activity,
+            student: req.body.student,
+            register: req.body.register,
+            academic_year: req.body.academic_year || req.body.year,
+            activity_type: req.body.activity_type || req.body.activity,
             description: req.body.description
         };
 

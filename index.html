@@ -9,7 +9,7 @@
     content="width=device-width, initial-scale=1.0"
 >
 
-<title>IT Department | Smart Management System</title>
+<title>ARJUN COLLEGE OF TECHNOLOGY(ACT)| Smart Management System</title>
 
 <style>
 
@@ -1158,7 +1158,8 @@ async function loadAllData(){
 
         try{
 
-            facultyDailyUpdates =
+            
+   facultyDailyUpdates =
                 await api(
                     "/api/faculty-daily-updates"
                 );
@@ -1205,8 +1206,7 @@ async function loadAllData(){
             "Database data loaded successfully ✅"
         );
 
-    }
-    catch(error){
+    } catch(error){
 
         console.error(error);
 
@@ -2373,16 +2373,16 @@ function displayDaily(){
             <br>
 
             <b>Year:</b>
-            ${escapeHTML(
-                d.year || "-"
-            )}
+${escapeHTML(
+    d.academic_year || d.year || "-"
+)}
 
             <br>
 
             <b>Activity:</b>
-            ${escapeHTML(
-                d.activity || "-"
-            )}
+${escapeHTML(
+    d.activity_type || d.activity || "-"
+)}
 
             <br>
 
