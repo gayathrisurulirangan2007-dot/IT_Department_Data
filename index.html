@@ -9,7 +9,7 @@
     content="width=device-width, initial-scale=1.0"
 >
 
-<title>ARJUN COLLEGE OF TECHNOLOGY(ACT)| Smart Management System</title>
+<title>INFORMATION TECHNOLOGY| Smart Management System</title>
 
 <style>
 
@@ -419,7 +419,7 @@ footer p{
 
 <div class="logo">💻</div>
 
-<h1>ARJUN COLLEGE OF TECHNOLOGY(ACT)</h1>
+<h1>INFORMATION TECHNOLOGY</h1>
 
 <p>Department Management & Academic Information System</p>
 
@@ -832,7 +832,7 @@ disabled
 <input
 type="text"
 id="facultyDepartment"
-value="ARJUN COLLEGE OF TECHNOLOGY(ACT)"
+value="INFORMATION TECHNOLOGY"
 >
 
 <label>Email</label>
@@ -1002,7 +1002,7 @@ disabled
 
 <footer>
 
-<h3>💻 ARJUN COLLEGE OF TECHNOLOGY(ACT)</h3>
+<h3>💻 information technology</h3>
 
 <p>Smart Department Management System</p>
 
@@ -1131,11 +1131,9 @@ async function loadAllData(){
 
     try{
 
-        students =
-            await api(
-                "/api/students"
-            );
-
+        students = await api(
+            "/api/students"
+        );
         faculty =
             await api(
                 "/api/faculty"
@@ -1145,6 +1143,7 @@ async function loadAllData(){
             await api(
                 "/api/daily-updates"
             );
+
 
         announcements =
             await api(
