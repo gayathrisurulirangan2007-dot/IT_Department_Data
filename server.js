@@ -220,15 +220,33 @@ app.get("/api/daily-updates", async (req, res) => {
 
 app.post("/api/daily-updates", async (req, res) => {
     try {
+        const student =
+            req.body.student ||
+            req.body.student_name ||
+            req.body.studentName ||
+            req.body.name;
+
+        const register =
+            req.body.register ||
+            req.body.register_number ||
+            req.body.registerNumber ||
+            req.body.reg;
 
         const updateData = {
             date: req.body.date,
-            student: req.body.student,
-            register: req.body.register,
+            student: student,
+            register: register,
             academic_year: req.body.academic_year || req.body.year,
             activity_type: req.body.activity_type || req.body.activity,
             description: req.body.description
         };
+
+        if (!student || !register) {
+            return res.status(400).json({
+                success: false,
+                error: "Student Name or Register Number is missing."
+            });
+        }
 
         const { data, error } = await supabase
             .from("student_daily_updates")
